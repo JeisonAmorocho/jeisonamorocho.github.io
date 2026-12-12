@@ -9,12 +9,17 @@
   <meta name="keywords" content="Jeison Amorocho, Mathematics, Topology, Geometry, Analysis, ICTP, CTS Spaces">
   <meta name="author" content="Jeison Leonardo Amorocho Morales">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="Jeison Leonardo Amorocho Morales – Mathematician">
   <meta property="og:description" content="ICTP Diploma Student in Mathematics.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="jeison.jpg">
   <meta property="og:url" content="https://jeisonamorocho.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <script type="application/ld+json">
   {
@@ -31,48 +36,566 @@
   }
   </script>
 
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
 
   <style>
+    /* ── Design tokens ── */
     :root {
-      --bg:       #0e0f13;
-      --surface:  #161820;
-      --surface2: #1e2028;
-      --accent:   #8aadcf;
-      --gold:     #c8aa74;
-      --text:     #ddd9d0;
-      --muted:    #6b7180;
-      --border:   rgba(255,255,255,0.07);
-      --border2:  rgba(255,255,255,0.12);
+      --bg:      #f8f8f6;
+      --surface: #ffffff;
+      --ink:     #18202b;
+      --muted:   #5e6673;
+      --primary: #1e4d7b;
+      --line:    #e4e6ea;
+
+      --primary-soft: color-mix(in srgb, var(--primary) 9%, transparent);
+      --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --sans:  'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --radius: 14px;
+      --header-h: 68px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #0f1217;
+        --surface: #161b22;
+        --ink:     #e6e8eb;
+        --muted:   #929aa6;
+        --primary: #8db4dc;
+        --line:    #262c35;
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 24px);
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      z-index: 300;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; text-decoration: none; }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s;
+    }
+    header.scrolled { border-bottom-color: var(--line); }
+
+    .header-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .site-name:hover { text-decoration: none; color: var(--primary); }
+
+    nav { display: flex; gap: 4px; }
+
+    .nav-btn {
+      position: relative;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color .2s, background .2s;
+    }
+    .nav-btn:hover { color: var(--ink); background: var(--primary-soft); text-decoration: none; }
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform .3s var(--ease);
+    }
+    .nav-btn.active { color: var(--ink); }
+    .nav-btn.active::after { transform: scaleX(1); }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      padding-top: var(--header-h);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .tab-content.active .reveal { animation: fadeUp .7s var(--ease) both; }
+    .tab-content.active .reveal:nth-child(2) { animation-delay: .06s; }
+    .tab-content.active .reveal:nth-child(3) { animation-delay: .12s; }
+    .tab-content.active .reveal:nth-child(4) { animation-delay: .18s; }
+    .tab-content.active .reveal:nth-child(5) { animation-delay: .24s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* ── Welcome ── */
+    #welcome .container {
+      min-height: calc(100vh - var(--header-h));
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      align-items: center;
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+
+    .hero {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      text-align: center;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      max-width: 620px;
+    }
+
+    .welcome-title {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6.4vw, 4.75rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .welcome-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .welcome-sub {
+      font-size: 1.075rem;
+      max-width: 480px;
+    }
+
+    .hello-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--ink);
+      min-height: 2.2rem;
+    }
+    .hello-box::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--line);
+    }
+    #helloBox { transition: opacity .6s ease, transform .6s var(--ease); }
+    #helloBox.fading { opacity: 0; transform: translateY(6px); }
+
+    .rocky-wrap {
+      position: relative;
+      width: min(340px, 78vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .rocky-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        gap: 64px;
+      }
+      .hero-text { align-items: flex-start; }
+      .rocky-wrap { width: 380px; flex: none; }
+    }
+
+    /* ── Page intro (Personal / Academic) ── */
+    .page {
+      padding-top: 72px;
+      padding-bottom: 112px;
+    }
+
+    .profile-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+      padding-bottom: 56px;
+    }
+    .profile-block + .section-block { padding-top: 56px; }
+
+    .profile-img {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      padding: 6px;
+      background: var(--surface);
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-info h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .profile-info .role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .profile-info .email {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    @media (min-width: 720px) {
+      .profile-block { flex-direction: row; text-align: left; gap: 40px; }
+    }
+
+    /* ── Two-column section rows ── */
+    .section-block {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+    .section-block:first-of-type { border-top: 0; padding-top: 0; }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    @media (min-width: 820px) {
+      .section-block { grid-template-columns: 220px 1fr; gap: 48px; }
+      .section-heading { font-size: 1.3rem; position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
+    }
+
+    /* ── Academic layout with on-page nav ── */
+    .academic-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .toc { display: none; }
+
+    @media (min-width: 1080px) {
+      .academic-layout { grid-template-columns: 1fr 200px; gap: 64px; }
+      .toc {
+        display: block;
+        position: sticky;
+        top: calc(var(--header-h) + 40px);
+        align-self: start;
+      }
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .toc ul { list-style: none; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+    .toc a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 6px 0 6px 16px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .toc a:hover { color: var(--ink); text-decoration: none; }
+    .toc a.current { color: var(--primary); border-left-color: var(--primary); }
+
+    .figure {
+      margin-bottom: 56px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .topology-img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    /* ── Lists ── */
+    ul.fancy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    ul.fancy-list li {
+      position: relative;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      padding: 14px 0 14px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    ul.fancy-list li:first-child { padding-top: 0; }
+    ul.fancy-list li:first-child::before { top: 9px; }
+    ul.fancy-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    ul.fancy-list li::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 23px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+    }
+
+    ul.interest-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    ul.interest-list li {
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      transition: border-color .2s, color .2s;
+    }
+    ul.interest-list li:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ── Cards ── */
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+    }
+    .card:hover {
+      border-color: color-mix(in srgb, var(--primary) 35%, var(--line));
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--ink) 40%, transparent);
+    }
+    .card-stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .card-sub { font-size: 0.9rem; color: var(--muted); }
+    .card-desc { font-size: 0.975rem; }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .card-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 4px; }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .download-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--ink);
+      border-radius: 999px;
+      padding: 12px 20px;
+      margin-top: 6px;
+      transition: background .2s, transform .2s var(--ease);
+    }
+    .download-btn:hover { background: var(--primary); text-decoration: none; transform: translateY(-1px); }
+
     /* ── Photo carousel ── */
     .photo-carousel {
       position: relative;
       width: 100%;
-      max-width: 720px;
-      margin: 30px auto 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      margin-top: 8px;
     }
 
     .carousel-container {
       position: relative;
-      flex: 1;
-      min-width: 0;
-      height: 450px;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 560px;
       overflow: hidden;
-      border-radius: 12px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
     }
 
     .carousel-slide {
@@ -83,545 +606,195 @@
       justify-content: center;
       opacity: 0;
       visibility: hidden;
-      transform: translateX(24px);
-      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s;
-      pointer-events: none;
+      transform: scale(1.015);
+      transition: opacity .6s ease, transform .9s var(--ease), visibility .6s;
     }
-
-    .carousel-slide.active {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(0);
-      pointer-events: auto;
-      z-index: 1;
-    }
-
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .carousel-slide.active { opacity: 1; visibility: visible; transform: none; z-index: 1; }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: contain; }
 
     .carousel-btn {
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--border2);
-      border-radius: 50%;
-      background: var(--surface2);
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      margin-top: -22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.25s, color 0.25s, transform 0.25s;
-      z-index: 2;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(6px);
+      color: var(--ink);
+      cursor: pointer;
+      opacity: 0.9;
+      transition: background .2s, color .2s, opacity .2s, transform .2s var(--ease);
     }
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+    .carousel-btn:hover { background: var(--ink); color: var(--bg); opacity: 1; transform: scale(1.05); }
+    .carousel-btn .icon { width: 18px; height: 18px; }
 
-    .carousel-btn:hover {
-      background: var(--accent);
-      color: var(--bg);
-      transform: scale(1.06);
-    }
-
-    .carousel-dots {
+    .carousel-footer {
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px auto 0;
-      max-width: 720px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 16px;
     }
 
+    .carousel-dots { display: flex; flex-wrap: wrap; gap: 6px; }
     .carousel-dot {
       width: 8px;
       height: 8px;
       padding: 0;
       border: 0;
-      border-radius: 50%;
-      background: var(--muted);
-      opacity: 0.55;
+      border-radius: 999px;
+      background: var(--line);
       cursor: pointer;
-      transition: opacity 0.25s, transform 0.25s, background 0.25s;
+      transition: width .35s var(--ease), background .25s;
     }
-
-    .carousel-dot.active {
-      background: var(--accent);
-      opacity: 1;
-      transform: scale(1.35);
-    }
+    .carousel-dot:hover { background: var(--muted); }
+    .carousel-dot.active { width: 24px; background: var(--primary); }
 
     .carousel-counter {
-      text-align: center;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      margin-top: 10px;
+      white-space: nowrap;
     }
 
     @media (max-width: 600px) {
-      .photo-carousel { gap: 6px; }
-      .carousel-container { height: 300px; }
-      .carousel-btn { flex-basis: 32px; width: 32px; height: 32px; font-size: 14px; }
+      .carousel-btn { width: 36px; height: 36px; margin-top: -18px; }
+      .carousel-btn.prev { left: 8px; }
+      .carousel-btn.next { right: 8px; }
     }
 
-    body {
-      font-family: 'Jost', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-}
-
-    /* ── Noise texture overlay ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
-    /* ── Header ── */
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 0 4vw;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(14,15,19,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .site-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 4px;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 6px;
-      transition: color 0.25s, background 0.25s;
-    }
-
-    .nav-btn:hover { color: var(--text); background: var(--surface2); }
-    .nav-btn.active { color: var(--accent); }
-
-    /* ── Main layout ── */
-    main {
-      padding-top: 64px;
-      min-height: 100vh;
-      position: relative;
-      z-index: 1;
-    }
-
-    .tab-content { display: none; }
-    .tab-content.active { display: block; animation: fadeUp 0.5s ease both; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Welcome ── */
-    #welcome {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: calc(100vh - 64px);
-      padding: 60px 4vw;
-      text-align: center;
-    }
-
-    .welcome-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.4rem;
-    }
-
-    .welcome-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 300;
-      line-height: 1.12;
-      color: var(--text);
-      margin-bottom: 1.6rem;
-    }
-
-    .welcome-title em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .welcome-sub {
-      font-size: 0.95rem;
-      color: var(--muted);
-      max-width: 460px;
-      line-height: 1.8;
-      margin-bottom: 3rem;
-    }
-
-    /* Rotating hello box */
-    .hello-box {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      font-style: italic;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      height: 2.2rem;
-      transition: opacity 0.7s ease;
-      margin-bottom: 3rem;
-    }
-
-    /* Rocky pet display */
-    .rocky-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .rocky-wrap img {
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid var(--border2);
-      filter: grayscale(20%);
-    }
-
-    .rocky-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ── Section container ── */
-    .section-wrap {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 80px 4vw 120px;
-    }
-
-    /* ── Profile block ── */
-    .profile-block {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 3rem;
-      align-items: start;
-      margin-bottom: 5rem;
-    }
-
-    .profile-img {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border2);
-      filter: grayscale(15%);
-    }
-
-    .profile-info h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 400;
-      margin-bottom: 0.3rem;
-    }
-
-    .profile-info .role {
-      font-size: 0.8rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-
-    .profile-info .email {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .profile-info .email a { color: var(--accent); text-decoration: none; }
-    .profile-info .email a:hover { text-decoration: underline; }
-
-    /* ── Section headings ── */
-    .section-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-heading::before {
-      content: '\A7\00A0';
-      color: var(--gold);
-      font-style: italic;
-    }
-
-    p {
-      font-size: 0.95rem;
-      line-height: 1.85;
-      color: #b8b4ab;
-      margin-bottom: 1.4rem;
-    }
-
-    .section-block { margin-bottom: 4rem; }
-
-    /* ── Lists ── */
-    ul.fancy-list {
-      list-style: none;
-      padding: 0;
-    }
-
-    ul.fancy-list li {
-      font-size: 0.92rem;
-      color: #b8b4ab;
-      padding: 0.6rem 0 0.6rem 1.4rem;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      line-height: 1.6;
-    }
-
-    ul.fancy-list li::before {
-      content: '\2013';
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-    }
-
-    ul.fancy-list li:last-child { border-bottom: none; }
-
-    /* ── Links ── */
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Cards (publications, conferences) ── */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.4rem 1.6rem;
-      margin-bottom: 1rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .card:hover { border-color: var(--border2); background: var(--surface2); }
-
-    .card-title {
-      font-size: 0.97rem;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .card-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 0.7rem;
-    }
-
-    .card-link {
-      font-size: 0.8rem;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: rgba(138,173,207,0.1);
-      color: var(--accent);
-      border-radius: 4px;
-      padding: 2px 8px;
-      margin-bottom: 0.8rem;
-    }
-
-    /* ── Photo album ── */
-    .photo-album {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 1.4rem;
-      margin-top: 1.4rem;
-    }
-
-    .photo-frame {
-      background: #fff;
-      padding: 10px 10px 36px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .photo-frame:nth-child(3n+1) { transform: rotate(-1.2deg); }
-    .photo-frame:nth-child(3n+2) { transform: rotate(0.8deg); }
-    .photo-frame:nth-child(3n)   { transform: rotate(-0.5deg); }
-
-    .photo-frame:hover {
-      transform: rotate(0deg) scale(1.04) translateY(-4px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      z-index: 10;
-      position: relative;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* ── Topology image ── */
-    .topology-img {
-      width: 100%;
-      max-width: 480px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      display: block;
-      margin: 0 auto 3rem;
-      filter: grayscale(10%);
-    }
-
-    /* ── CV / doc download ── */
-    .download-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--text);
-      background: var(--surface2);
-      border: 1px solid var(--border2);
-      border-radius: 8px;
-      padding: 0.55rem 1.1rem;
-      text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .download-btn:hover { background: #252830; border-color: rgba(255,255,255,0.2); text-decoration: none; }
-
-    /* ── Music button ── */
+    /* ── Music control ── */
     .music-btn {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      right: 20px;
+      bottom: 20px;
       z-index: 200;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
     }
-
-    .music-btn img { width: 52px; opacity: 0.7; transition: opacity 0.2s; }
-    .music-btn img:hover { opacity: 1; }
-
     .music-btn button {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 16px 6px 6px;
       cursor: pointer;
-      transition: color 0.2s, border-color 0.2s;
+      box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--ink) 50%, transparent);
+      transition: border-color .2s, transform .2s var(--ease);
     }
-
-    .music-btn button:hover { color: var(--text); border-color: var(--border2); }
+    .music-btn button:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .music-btn img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      opacity: .85;
+    }
+    .music-btn button[aria-pressed="true"] { color: var(--primary); border-color: var(--primary); }
 
     /* ── Footer ── */
     footer {
-      text-align: center;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      font-size: 0.85rem;
       color: var(--muted);
-      padding: 2.5rem 0;
-      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--primary); }
+
+    /* ── Small screens ── */
+    @media (max-width: 560px) {
+      :root { --header-h: 60px; }
+      .header-inner { padding: 0 16px; }
+      .container { padding: 0 20px; }
+      .header-inner { gap: 8px; }
+      .site-name { font-size: 0.95rem; }
+      nav { gap: 0; }
+      .nav-btn { font-size: 0.8rem; padding: 8px 8px; }
+      .nav-btn::after { left: 8px; right: 8px; }
+      .music-btn button { padding: 6px; }
+      .music-btn button span {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      .page { padding-top: 48px; padding-bottom: 96px; }
+      .card { padding: 20px; }
+      .music-btn { right: 14px; bottom: 14px; }
     }
 
-    footer a { color: var(--muted); }
-    footer a:hover { color: var(--accent); }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .profile-block { grid-template-columns: 1fr; text-align: center; }
-      .profile-img { margin: 0 auto; }
-      .site-name { font-size: 0.9rem; }
-      .nav-btn { font-size: 0.72rem; padding: 7px 9px; letter-spacing: 0.06em; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <audio id="bgmusic" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <!-- ── Header ── -->
-<header>
-  <a class="site-name" href="#" onclick="showWelcome(event)">J. L. Amorocho M.</a>
-  <nav>
-    <button class="nav-btn active" onclick="showWelcome(event)">Welcome</button>
-    <button class="nav-btn" onclick="openTab(event,'personal')">Personal</button>
-    <button class="nav-btn" onclick="openTab(event,'academic')">Academic</button>
-  </nav>
+<header id="siteHeader">
+  <div class="header-inner">
+    <a class="site-name" href="#welcome">J. L. Amorocho M.</a>
+    <nav aria-label="Main">
+      <a class="nav-btn active" href="#welcome" data-tab="welcome">Welcome</a>
+      <a class="nav-btn" href="#personal" data-tab="personal">Personal</a>
+      <a class="nav-btn" href="#academic" data-tab="academic">Academic</a>
+    </nav>
+  </div>
 </header>
 
 <!-- ── Main ── -->
-<main>
+<main id="main">
 
   <!-- WELCOME -->
-  <section id="welcome" class="tab-content active">
-    <p class="welcome-eyebrow">Mathematics &nbsp;&middot;&nbsp; Coffee &nbsp;&middot;&nbsp; Colombia</p>
-    <h1 class="welcome-title">Jeison Leonardo<br><em>Amorocho Morales</em></h1>
-    <p class="welcome-sub">
-      Welcome! I'm really happy you're here. This page is a small space where I share a bit of who I am and what I love to do.
-    </p>
-    <div class="hello-box" id="helloBox">Hello</div>
-    <div class="rocky-wrap" id="rockyPhoto">
-      <img src="coffee.jpg" alt="Coffee" style="width:180px; height:180px;">
+  <section id="welcome" class="tab-content active" aria-label="Welcome">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow reveal">Mathematics &nbsp;&middot;&nbsp; Coffee &nbsp;&middot;&nbsp; Colombia</p>
+          <h1 class="welcome-title reveal">Jeison Leonardo<br><em>Amorocho Morales</em></h1>
+          <p class="welcome-sub reveal">
+            Welcome! I'm really happy you're here. This page is a small space where I share a bit of who I am and what I love to do.
+          </p>
+          <div class="hello-box reveal" aria-live="polite"><span id="helloBox">Hello</span></div>
+        </div>
+        <div class="rocky-wrap reveal" id="rockyPhoto">
+          <img src="coffee.jpg" alt="Coffee">
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- PERSONAL -->
-  <div id="personal" class="tab-content">
-    <div class="section-wrap">
+  <section id="personal" class="tab-content" aria-label="Personal">
+    <div class="container page">
 
-      <div class="profile-block">
+      <div class="profile-block reveal">
         <img src="jeison.jpg" alt="Jeison Amorocho" class="profile-img">
         <div class="profile-info">
           <h1>Jeison Amorocho</h1>
@@ -633,217 +806,284 @@
         </div>
       </div>
 
-      <div class="section-block">
+      <div class="section-block reveal">
         <h2 class="section-heading">About me</h2>
-        <p>
-          My name is Jeison and I'm 23 years old. I'm from a small town in Colombia called Yarima,
-          but I currently live in Trieste. I enjoy learning new things, exploring nature,
-          and going to the gym. I'm also passionate about music, good coffee (like any mathematician),
-          and discovering new places. I believe that life is better when we do what we love
-          and stay curious about the world around us.
-        </p>
-      </div>
-
-      <div class="section-block">
-  <h2 class="section-heading">Beyond mathematics</h2>
-  <p>Moments, people, and experiences that inspire me.</p>
-
-  <div class="photo-carousel" tabindex="0" aria-label="Personal photo slideshow">
-    <button class="carousel-btn prev" onclick="changePhoto(-1)">&#10094;</button>
-
-    <div class="carousel-container">
-      <div class="carousel-slide active">
-        <img src="dadandmom.jpeg" alt="Dad and mom">
-      </div>
-      <div class="carousel-slide">
-        <img src="family.jpeg" alt="Family">
-      </div>
-      <div class="carousel-slide">
-        <img src="1.jpg" alt="Photo 1">
-      </div>
-      <div class="carousel-slide">
-        <img src="2.jpg" alt="Photo 2">
-      </div>
-      <div class="carousel-slide">
-        <img src="4.jpg" alt="Photo 3">
-      </div>
-      <div class="carousel-slide">
-        <img src="13.jpg" alt="Photo 4">
-      </div>
-      <div class="carousel-slide">
-        <img src="7.jpg" alt="Photo 5">
-      </div>
-      <div class="carousel-slide">
-        <img src="11.jpg" alt="Photo 6">
-      </div>
-      <div class="carousel-slide">
-        <img src="8.jpg" alt="Photo 7">
-      </div>
-      <div class="carousel-slide">
-        <img src="9.jpg" alt="Photo 8">
-      </div>
-      <div class="carousel-slide">
-        <img src="10.jpg" alt="Photo 9">
-      </div>
-      <div class="carousel-slide">
-        <img src="3.jpg" alt="Photo 10">
-      </div>
-      <div class="carousel-slide">
-        <img src="5.jpg" alt="Photo 11">
-      </div>
-      <div class="carousel-slide">
-        <img src="12.jpg" alt="Photo 12">
-      </div>
-      <div class="carousel-slide">
-        <img src="simposio.jpg" alt="Simposio">
-      </div>
-    </div>
-
-    <button class="carousel-btn next" onclick="changePhoto(1)">&#10095;</button>
-  </div>
-
-  <div class="carousel-dots" id="carouselDots"></div>
-  <div class="carousel-counter" id="carouselCounter" aria-live="polite">1 / 16</div>
-</div>
-
-    </div>
-  </div>
-
-  <!-- ACADEMIC -->
-  <div id="academic" class="tab-content">
-    <div class="section-wrap">
-
-      <img src="topology.jpeg" alt="Topology" class="topology-img">
-
-      <div class="section-block">
-        <h2 class="section-heading">Academic life and goals</h2>
-        <p>
-          I am a mathematician currently studying at the Abdus Salam International Centre for Theoretical Physics (ICTP). I hold both a Bachelor's and a Master's degree in Mathematics from the Universidad Industrial de Santander (UIS), Colombia.
-
-My Master's research focused on the representation of CTS spaces, a topic in topology with connections to descriptive set theory. My main interests lie in topology, as well as analysis and differential geometry. I am also beginning to explore artificial intelligence and its mathematical foundations.
-
-I hope to pursue a Ph.D. in Mathematics and continue developing my research career, particularly in topology and geometry.
-        </p>
-        <a href="cvjeisonamorocho.pdf" target="_blank" class="download-btn">
-          📄 Download Curriculum Vitae
-        </a>
-      </div>
-
-      
-<div class="section-block">
-  <h2 class="section-heading">Research interests</h2>
-  <ul class="fancy-list">
-    <li>General Topology and Set-Theoretic Topology</li>
-    <li>Banach Space Theory</li>
-    <li>Descriptive Set Theory</li>
-    <li>Differential Geometry and Analysis</li>
-  </ul>
-</div>
-
-
-      <div class="section-block">
-        <h2 class="section-heading">Current work</h2>
-        <p>
-            I am currently studying at the Abdus Salam International Centre for Theoretical Physics (ICTP).
-        </p>
-      </div>
-
-      <div class="section-block">
-        <h2 class="section-heading">Master's thesis</h2>
-        <div class="card">
-          <p class="card-title">Representaciones de espacios CTS</p>
+        <div class="section-body">
           <p>
-            My Master's thesis focused on the study of compact, T₁, and second-countable (CTS) spaces, exploring their representations through combinatorial structures, 
-            particularly hereditary families of subsets of the natural numbers and spectra of countable partially ordered sets. The work investigates the connections between general topology, 
-            descriptive set theory, and the theory of ideals on the natural numbers. In particular, it addresses local compactness properties of maximal elements of hereditary families, 
-            with special attention to those associated with Fσ ideals. Another central part of the thesis concerns the relationship between CTS spaces and topological games. We establish that a CTS space is Baire
-            if and only if it is Choquet, and provide an example showing that the Baire and strong Choquet properties are not equivalent in this setting.
-        </p>
-          <p class="card-sub">Under the direction of Professor Carlos Enrique Uzcátegui Aylwin</p>
-          <a href="Tesis.pdf" target="_blank" class="card-link">📄 Download (Spanish, PDF)</a>
+            My name is Jeison and I'm 23 years old. I'm from a small town in Colombia called Yarima,
+            but I currently live in Trieste. I enjoy learning new things, exploring nature,
+            and going to the gym. I'm also passionate about music, good coffee (like any mathematician),
+            and discovering new places. I believe that life is better when we do what we love
+            and stay curious about the world around us.
+          </p>
         </div>
       </div>
 
-      <div class="section-block">
-        <h2 class="section-heading">Articles in review</h2>
-        <div class="card">
-          <span class="card-tag">Submitted 2025</span>
-          <p class="card-title">Orbit sets, transitivity, and sensitivity with upper semicontinuous maps</p>
-          <a href="https://arxiv.org/abs/2507.12272" target="_blank" class="card-link">View on arXiv ↗</a>
-        </div>
-      </div>
+      <div class="section-block reveal">
+        <h2 class="section-heading">Beyond mathematics</h2>
+        <div class="section-body">
+          <p>Moments, people, and experiences that inspire me.</p>
 
-      <div class="section-block">
-        <h2 class="section-heading">Teaching</h2>
-        <div class="card">
-          <p class="card-title">Linear Algebra</p>
-          <p class="card-sub">Professor — UIS, 2025</p>
-        </div>
-        <div class="card">
-          <p class="card-title">Mathematical Analysis II</p>
-          <p class="card-sub">Professor — UIS, 2024</p>
-          <div style="display:flex; gap:12px; margin-top:0.4rem;">
-            <a href="Certificate1.pdf" target="_blank" class="card-link">📄 Certificado 1</a>
-            <a href="Certificate2.pdf" target="_blank" class="card-link">📄 Certificado 2</a>
+          <div class="photo-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Personal photo slideshow">
+            <div class="carousel-container">
+              <div class="carousel-slide active"><img src="dadandmom.jpeg" alt="Dad and mom"></div>
+              <div class="carousel-slide"><img src="family.jpeg" alt="Family" loading="lazy"></div>
+              <div class="carousel-slide"><img src="1.jpg" alt="Photo 1" loading="lazy"></div>
+              <div class="carousel-slide"><img src="2.jpg" alt="Photo 2" loading="lazy"></div>
+              <div class="carousel-slide"><img src="4.jpg" alt="Photo 3" loading="lazy"></div>
+              <div class="carousel-slide"><img src="13.jpg" alt="Photo 4" loading="lazy"></div>
+              <div class="carousel-slide"><img src="7.jpg" alt="Photo 5" loading="lazy"></div>
+              <div class="carousel-slide"><img src="11.jpg" alt="Photo 6" loading="lazy"></div>
+              <div class="carousel-slide"><img src="8.jpg" alt="Photo 7" loading="lazy"></div>
+              <div class="carousel-slide"><img src="9.jpg" alt="Photo 8" loading="lazy"></div>
+              <div class="carousel-slide"><img src="10.jpg" alt="Photo 9" loading="lazy"></div>
+              <div class="carousel-slide"><img src="3.jpg" alt="Photo 10" loading="lazy"></div>
+              <div class="carousel-slide"><img src="5.jpg" alt="Photo 11" loading="lazy"></div>
+              <div class="carousel-slide"><img src="12.jpg" alt="Photo 12" loading="lazy"></div>
+              <div class="carousel-slide"><img src="simposio.jpg" alt="Simposio" loading="lazy"></div>
+            </div>
+
+            <button type="button" class="carousel-btn prev" aria-label="Previous photo">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-btn next" aria-label="Next photo">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="carousel-footer">
+            <div class="carousel-dots" id="carouselDots"></div>
+            <div class="carousel-counter" id="carouselCounter" aria-live="polite">1 / 16</div>
           </div>
         </div>
       </div>
 
-      <div class="section-block">
-        <h2 class="section-heading">Conferences &amp; schools</h2>
-        <ul class="fancy-list">
-          <li>XXI Latin American Symposium on Mathematical Logic (SLALM) — Universidad de los Andes, Bogotá , 2026
-          </li>
-          <li>Logicón 2026 — UNAM, CDMX, 2026</li>
-          <li>XXIV Congreso Colombiano de Matemáticas — Pereira, 2025</li>
-          <li>Taller Mexicano de Topología — UNAM, CDMX, 2025</li>
-          <li>Research School in Geometry — UNAM, Cuernavaca, 2025</li>
-          <li>XIII Simposio Nororiental de Matemáticas — UIS, Bucaramanga, 2025</li>
-        </ul>
-      </div>
-
     </div>
-  </div>
+  </section>
+
+  <!-- ACADEMIC -->
+  <section id="academic" class="tab-content" aria-label="Academic">
+    <div class="container page">
+      <div class="academic-layout">
+
+        <div>
+          <figure class="figure reveal">
+            <img src="topology.jpeg" alt="Topology" class="topology-img">
+          </figure>
+
+          <div class="section-block" id="academic-life">
+            <h2 class="section-heading">Academic life and goals</h2>
+            <div class="section-body">
+              <p>I am a mathematician currently studying at the Abdus Salam International Centre for Theoretical Physics (ICTP). I hold both a Bachelor's and a Master's degree in Mathematics from the Universidad Industrial de Santander (UIS), Colombia.</p>
+              <p>My Master's research focused on the representation of CTS spaces, a topic in topology with connections to descriptive set theory. My main interests lie in topology, as well as analysis and differential geometry. I am also beginning to explore artificial intelligence and its mathematical foundations.</p>
+              <p>I hope to pursue a Ph.D. in Mathematics and continue developing my research career, particularly in topology and geometry.</p>
+              <a href="cvjeisonamorocho.pdf" target="_blank" rel="noopener" class="download-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                Download Curriculum Vitae
+              </a>
+            </div>
+          </div>
+
+          <div class="section-block" id="research-interests">
+            <h2 class="section-heading">Research interests</h2>
+            <div class="section-body">
+              <ul class="interest-list">
+                <li>General Topology and Set-Theoretic Topology</li>
+                <li>Banach Space Theory</li>
+                <li>Descriptive Set Theory</li>
+                <li>Differential Geometry and Analysis</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-block" id="current-work">
+            <h2 class="section-heading">Current work</h2>
+            <div class="section-body">
+              <p>I am currently studying at the Abdus Salam International Centre for Theoretical Physics (ICTP).</p>
+            </div>
+          </div>
+
+          <div class="section-block" id="masters-thesis">
+            <h2 class="section-heading">Master's thesis</h2>
+            <div class="section-body">
+              <article class="card">
+                <p class="card-title">Representaciones de espacios CTS</p>
+                <p class="card-desc">
+                  My Master's thesis focused on the study of compact, T₁, and second-countable (CTS) spaces, exploring their representations through combinatorial structures,
+                  particularly hereditary families of subsets of the natural numbers and spectra of countable partially ordered sets. The work investigates the connections between general topology,
+                  descriptive set theory, and the theory of ideals on the natural numbers. In particular, it addresses local compactness properties of maximal elements of hereditary families,
+                  with special attention to those associated with Fσ ideals. Another central part of the thesis concerns the relationship between CTS spaces and topological games. We establish that a CTS space is Baire
+                  if and only if it is Choquet, and provide an example showing that the Baire and strong Choquet properties are not equivalent in this setting.
+                </p>
+                <p class="card-sub">Under the direction of Professor Carlos Enrique Uzcátegui Aylwin</p>
+                <a href="Tesis.pdf" target="_blank" rel="noopener" class="card-link">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>
+                  Download (Spanish, PDF)
+                </a>
+              </article>
+            </div>
+          </div>
+
+          <div class="section-block" id="articles">
+            <h2 class="section-heading">Articles in review</h2>
+            <div class="section-body">
+              <article class="card">
+                <span class="card-tag">Submitted 2025</span>
+                <p class="card-title">Orbit sets, transitivity, and sensitivity with upper semicontinuous maps</p>
+                <a href="https://arxiv.org/abs/2507.12272" target="_blank" rel="noopener" class="card-link">View on arXiv ↗</a>
+              </article>
+            </div>
+          </div>
+
+          <div class="section-block" id="teaching">
+            <h2 class="section-heading">Teaching</h2>
+            <div class="section-body card-stack">
+              <article class="card">
+                <p class="card-title">Linear Algebra</p>
+                <p class="card-sub">Professor — UIS, 2025</p>
+              </article>
+              <article class="card">
+                <p class="card-title">Mathematical Analysis II</p>
+                <p class="card-sub">Professor — UIS, 2024</p>
+                <div class="card-links">
+                  <a href="Certificate1.pdf" target="_blank" rel="noopener" class="card-link">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>
+                    Certificado 1
+                  </a>
+                  <a href="Certificate2.pdf" target="_blank" rel="noopener" class="card-link">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>
+                    Certificado 2
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="section-block" id="conferences">
+            <h2 class="section-heading">Conferences &amp; schools</h2>
+            <div class="section-body">
+              <ul class="fancy-list">
+                <li>XXI Latin American Symposium on Mathematical Logic (SLALM) — Universidad de los Andes, Bogotá , 2026</li>
+                <li>Logicón 2026 — UNAM, CDMX, 2026</li>
+                <li>XXIV Congreso Colombiano de Matemáticas — Pereira, 2025</li>
+                <li>Taller Mexicano de Topología — UNAM, CDMX, 2025</li>
+                <li>Research School in Geometry — UNAM, Cuernavaca, 2025</li>
+                <li>XIII Simposio Nororiental de Matemáticas — UIS, Bucaramanga, 2025</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ul>
+            <li><a href="#academic-life">Academic life and goals</a></li>
+            <li><a href="#research-interests">Research interests</a></li>
+            <li><a href="#current-work">Current work</a></li>
+            <li><a href="#masters-thesis">Master's thesis</a></li>
+            <li><a href="#articles">Articles in review</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+            <li><a href="#conferences">Conferences &amp; schools</a></li>
+          </ul>
+        </aside>
+
+      </div>
+    </div>
+  </section>
 
 </main>
 
 <!-- ── Music button ── -->
 <div class="music-btn">
-  <img src="https://media.giphy.com/media/Ru00axlTLzs2gNAVms/giphy.gif" alt="music">
-  <button onclick="playMusic()">🎵 Music</button>
+  <button type="button" id="musicToggle" aria-pressed="false">
+    <img src="https://media.giphy.com/media/Ru00axlTLzs2gNAVms/giphy.gif" alt="music">
+    <span>Music</span>
+  </button>
 </div>
 
 <!-- ── Footer ── -->
 <footer>
-  © 2025 Jeison Amorocho &nbsp;·&nbsp; HTML + MathJax &nbsp;·&nbsp;
-  <a href="https://github.com/jasonamorocho" target="_blank">GitHub ↗</a>
+  <div class="footer-inner">
+    © 2025 Jeison Amorocho &nbsp;·&nbsp; HTML + MathJax &nbsp;·&nbsp;
+    <a href="https://github.com/jasonamorocho" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
 </footer>
 
 <script>
-  function playMusic() {
-    const m = document.getElementById('bgmusic');
-    m.volume = 0.05;
-    m.play();
-  }
+  // Music: toggles play / pause at a gentle volume.
+  (function initMusic() {
+    const music = document.getElementById('bgmusic');
+    const toggle = document.getElementById('musicToggle');
+    toggle.addEventListener('click', () => {
+      if (music.paused) {
+        music.volume = 0.05;
+        music.play().then(() => toggle.setAttribute('aria-pressed', 'true')).catch(() => {});
+      } else {
+        music.pause();
+        toggle.setAttribute('aria-pressed', 'false');
+      }
+    });
+  })();
 
-  function openTab(evt, tabName) {
-    document.getElementById('welcome').style.display = 'none';
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const el = document.getElementById(tabName);
-    el.classList.add('active');
-    el.style.display = '';
-    evt.currentTarget.classList.add('active');
-  }
+  // Hash-based tabs so each page can be bookmarked and the back button works.
+  (function initTabs() {
+    const tabs = ['welcome', 'personal', 'academic'];
+    const navLinks = document.querySelectorAll('.nav-btn');
+    const header = document.getElementById('siteHeader');
 
-  function showWelcome(evt) {
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const welcome = document.getElementById('welcome');
-    welcome.style.display = '';
-    welcome.classList.add('active');
-    if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
-  }
+    function activate(tabName, scrollTarget) {
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabName));
+      navLinks.forEach(link => {
+        const active = link.dataset.tab === tabName;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (scrollTarget) {
+        requestAnimationFrame(() => scrollTarget.scrollIntoView());
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function route() {
+      const hash = decodeURIComponent(location.hash.slice(1));
+      if (!hash || tabs.includes(hash)) {
+        activate(hash || 'welcome');
+        return;
+      }
+      const target = document.getElementById(hash);
+      const parentTab = target && target.closest('.tab-content');
+      if (parentTab) activate(parentTab.id, target);
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    }, { passive: true });
+  })();
+
+  // Highlights the current section in the Academic "On this page" list.
+  (function initToc() {
+    const links = Array.from(document.querySelectorAll('.toc a'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(a => a.classList.remove('current'));
+          const link = byId.get(entry.target.id);
+          if (link) link.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    byId.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  })();
 
   // Photo carousel: automatic slideshow and manual controls.
   (function initPhotoCarousel() {
@@ -855,6 +1095,7 @@ I hope to pursue a Ph.D. in Mathematics and continue developing my research care
     const counter = document.getElementById('carouselCounter');
     const previousButton = carousel.querySelector('.carousel-btn.prev');
     const nextButton = carousel.querySelector('.carousel-btn.next');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!slides.length || !dotsContainer) return;
 
@@ -910,6 +1151,7 @@ I hope to pursue a Ph.D. in Mathematics and continue developing my research care
     }
 
     function startAutoplay() {
+      if (reduceMotion) return;
       stopAutoplay();
       autoplayTimer = window.setInterval(() => {
         showPhoto(currentPhoto + 1);
@@ -920,12 +1162,8 @@ I hope to pursue a Ph.D. in Mathematics and continue developing my research care
       startAutoplay();
     }
 
-    if (previousButton) {
-      previousButton.addEventListener('click', () => changePhoto(-1));
-    }
-    if (nextButton) {
-      nextButton.addEventListener('click', () => changePhoto(1));
-    }
+    if (previousButton) previousButton.addEventListener('click', () => changePhoto(-1));
+    if (nextButton) nextButton.addEventListener('click', () => changePhoto(1));
 
     // Pause while the visitor is hovering over or using the carousel.
     carousel.addEventListener('mouseenter', stopAutoplay);
@@ -949,20 +1187,22 @@ I hope to pursue a Ph.D. in Mathematics and continue developing my research care
   })();
 
   // Hello rotator
-  const texts = [
-    'Hello', 'Hola', 'Bonjour', 'Hallo', 'Ciao', 'Olá',
-    'こんにちは — Konnichiwa', 'مرحبا — Marhaba', 'Здравствуйте — Zdravstvuyte'
-  ];
-  let idx = 0;
-  const box = document.getElementById('helloBox');
-  setInterval(() => {
-    box.style.opacity = 0;
-    setTimeout(() => {
-      idx = (idx + 1) % texts.length;
-      box.textContent = texts[idx];
-      box.style.opacity = 1;
-    }, 700);
-  }, 2200);
+  (function initHello() {
+    const texts = [
+      'Hello', 'Hola', 'Bonjour', 'Hallo', 'Ciao', 'Olá',
+      'こんにちは — Konnichiwa', 'مرحبا — Marhaba', 'Здравствуйте — Zdravstvuyte'
+    ];
+    let idx = 0;
+    const box = document.getElementById('helloBox');
+    setInterval(() => {
+      box.classList.add('fading');
+      setTimeout(() => {
+        idx = (idx + 1) % texts.length;
+        box.textContent = texts[idx];
+        box.classList.remove('fading');
+      }, 600);
+    }, 2400);
+  })();
 </script>
 
 </body>
